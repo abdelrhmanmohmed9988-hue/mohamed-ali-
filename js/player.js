@@ -14,21 +14,31 @@
   function total(){return durations.reduce(function(a,b){return a+b;},0);}
 
   /* فحص وجود ملف فيديو (يعمل أيضًا مع file://) */
-  function probe(url){
+  function probe(url,fallback){
     if(cache[url]!==undefined) return Promise.resolve(cache[url]);
+    if(fallback && /^https?:/.test(location.protocol) && window.fetch){
+      /* على الاستضافة: فحص سريع بطلب HEAD بدل تحميل الفيديو كله (مهم مع الإنترنت البطيء) */
+      return fetch(url,{method:'HEAD'}).then(function(r){
+        var ok=r.ok && /video|octet/i.test(r.headers.get('content-type')||'video');
+        cache[url]=ok?fallback:null; return cache[url];
+      }).catch(function(){ return probeVideo(url,fallback); });
+    }
+    return probeVideo(url,fallback);
+  }
+  function probeVideo(url,fallback){
     return new Promise(function(res){
       var v=document.createElement('video'), done=false;
       function fin(val){ if(done) return; done=true; cache[url]=val; v.removeAttribute('src'); v.load(); res(val); }
       v.preload='metadata'; v.muted=true;
       v.onloadedmetadata=function(){ fin(isFinite(v.duration)&&v.duration>0?v.duration:null); };
       v.onerror=function(){ fin(null); };
-      setTimeout(function(){ fin(null); },6000);
+      setTimeout(function(){ fin(fallback||null); },60000); /* اتصال بطيء: نفترض أن الملف موجود ولا نعتبره مفقودًا */
       v.src=url;
     });
   }
   function resolve(i){
     var s=S[i];
-    return probe(s.file).then(function(d){
+    return probe(s.file,s.duration).then(function(d){
       if(d) return {mode:'video',parts:[{url:s.file,dur:d}]};
       return Promise.all([probe(s.partA),probe(s.partB)]).then(function(r){
         if(r[0]&&r[1]) return {mode:'video',parts:[{url:s.partA,dur:r[0]},{url:s.partB,dur:r[1]}]};
@@ -100,6 +110,7 @@
   function pause(){ if(mode==='video') vid.pause(); setPlaying(false); musicSync(); }
   function toggle(){ playing?pause():play(); }
 
+  vid.addEventListener('loadedmetadata',function(){ if(mode==='video'&&parts.length===1&&isFinite(vid.duration)&&vid.duration>0&&durations[idx]!==vid.duration){ durations[idx]=vid.duration; parts[0].dur=vid.duration; drawTicks(); updateUI(); } });
   vid.addEventListener('ended',function(){
     if(mode!=='video') return;
     if(partI<parts.length-1){ partI++; vid.src=parts[partI].url; vid.load(); vid.play().catch(function(){}); }
