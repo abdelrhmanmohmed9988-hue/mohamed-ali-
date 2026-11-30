@@ -1,4 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/amiri-J7aRnpd8CGxB.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/amiri-J7acnpd8CGxB.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/cairo-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/cairo-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/cairo-700.ttf) format('truetype');
+}
+
 :root{--gold:#d8ad5c;--gold2:#f0d28a;--dark:#120c07;--dark2:#1d130b;--brown:#3b2815;--paper:#eadbb8;--paper2:#d9c293;--ink:#2a1b0c;--ok:#2f6b3a;--bad:#8a2d20}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--dark);color:#f3e6c8;font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;font-size:17px;line-height:1.7}

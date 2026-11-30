@@ -71,7 +71,7 @@
 
   function load(i,offset,autoplay,opts){
     i=Math.max(0,Math.min(S.length-1,i)); idx=i; localT=0; partI=0; vid.pause();
-    var my=++loading; fade.classList.add('on');
+    var my=++loading; fade.classList.add('on'); vid.poster='assets/images/scenes/'+S[i].id+'.jpg';
     setScreenInfo(); $('subs').innerHTML='';
     return resolve(i).then(function(r){
       if(my!==loading) return;
@@ -89,9 +89,12 @@
       setTimeout(function(){ fade.classList.remove('on'); },120);
       if(autoplay) play(); else setPlaying(false);
       // تحميل مسبق لفحص المشهد التالي
-      if(i+1<S.length) resolve(i+1);
+      if(i+1<S.length){ resolve(i+1); preloadNext(i+1); }
     });
   }
+  /* تحميل مسبق للمشهد التالي لإلغاء الشاشة السوداء */
+  var pre=document.createElement('video'); pre.preload='auto'; pre.muted=true; var preImg=new Image();
+  function preloadNext(n){ try{ var sc=S[n]; if(!sc) return; preImg.src='assets/images/scenes/'+sc.id+'.jpg'; if(pre.getAttribute('src')!==sc.file){ pre.src=sc.file; pre.load(); } }catch(e){} }
   function seekLocal(t,quiet){
     if(mode==='video'){
       var acc=0; for(var k=0;k<parts.length;k++){ if(t<acc+parts[k].dur||k===parts.length-1){ partI=k; break;} acc+=parts[k].dur; }
