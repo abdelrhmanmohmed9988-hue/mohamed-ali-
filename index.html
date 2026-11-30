@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد علي باشا وبناء الدولة الحديثة في مصر</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 1) الافتتاحية -->
+<section id="intro" class="screen active">
+  <video id="introVideo" class="intro-bg" muted loop playsinline preload="auto"></video>
+  <div id="introImg" class="intro-bg intro-img"></div>
+  <div class="intro-shade"></div>
+  <div class="intro-text">
+    <div id="iLabel" class="i-label">إنتاج وإخراج</div>
+    <div id="iName" class="i-name">عبدالرحمن محمد قطب فرجاني</div>
+    <div id="iTitle" class="i-title">محمد علي باشا وبناء الدولة الحديثة في مصر</div>
+    <button id="startBtn" class="btn gold i-btn" type="button">ابدأ مشاهدة الفيلم</button>
+  </div>
+</section>
+
+<!-- 2) الصفحة الرئيسية -->
+<section id="home" class="screen">
+  <div class="paper home-wrap">
+    <div class="home-img"><img src="assets/images/hero.jpg" alt="تصوير فني لمحمد علي باشا (عمل فني مُولَّد، وليس صورة تاريخية موثقة)"><div class="cap">تصوير فني، وليس صورة موثقة</div></div>
+    <div class="home-info">
+      <h1 id="homeTitle"></h1>
+      <p class="lead">فيلم تعليمي تفاعلي لطلاب الصف الثالث الإعدادي. تعرّف كيف انتهى الصراع على الحكم بعد الحملة الفرنسية، وكيف بنى محمد علي إدارة وجيشًا واقتصادًا وتعليمًا، وما ثمن ذلك على الناس، من خلال مشاهد تمثيلية وأسئلة في أثناء المشاهدة.</p>
+      <ul class="facts">
+        <li><b id="fDur"></b><span>المدة الإجمالية المستهدفة</span></li>
+        <li><b id="fCh"></b><span>فصول</span></li>
+        <li><b id="fSc"></b><span>مشهدًا</span></li>
+        <li><b id="fQ"></b><span>سؤالًا</span></li>
+      </ul>
+      <div class="bar-label">تقدم المشاهدة <span id="homePct">0%</span></div>
+      <div class="bar"><i id="homeBar"></i></div>
+      <div id="clipStatus" class="notice"></div>
+      <div class="btns">
+        <button id="btnStart" class="btn gold" type="button">بدء الفيلم</button>
+        <button id="btnResume" class="btn" type="button">استكمال المشاهدة</button>
+        <button id="btnChapters" class="btn" type="button">عرض الفصول</button>
+        <button id="btnReview" class="btn" type="button">مراجعة الدرس والأسئلة</button>
+      </div>
+      <div class="name-row"><label for="studentName">اسمك (اختياري، لشاشة الختام)</label><input id="studentName" maxlength="40" autocomplete="off"></div>
+      <div class="foot-note">الحوار دراميّ متخيَّل لتبسيط الأحداث وليس نصًا تاريخيًا موثقًا. <a href="#" id="resetLink">مسح التقدم</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3) المشغل -->
+<section id="player" class="screen">
+  <div class="player-top">
+    <button class="btn small" id="pHome" type="button">الرئيسية</button>
+    <div class="now"><span id="nowChapter"></span> <em>·</em> <strong id="nowScene"></strong></div>
+    <button class="btn small" id="pChapters" type="button">الفصول والمشاهد</button>
+  </div>
+  <div class="stage" id="stage">
+    <video id="vid" playsinline preload="auto"></video>
+    <div id="card" class="card hidden">
+      <div class="card-badge">معاينة نصية: هذا المقطع لم يُنتج بعد</div>
+      <div class="card-ch" id="cardCh"></div>
+      <h2 id="cardTitle"></h2>
+      <div class="card-place" id="cardPlace"></div>
+      <div class="card-sub" id="cardSub"></div>
+      <div class="card-point" id="cardPoint"></div>
+    </div>
+    <div id="fade" class="fade"></div>
+    <button id="bigPlay" class="big-play hidden" type="button" aria-label="تشغيل">▶</button>
+  </div>
+  <div class="controls">
+    <div class="seek" id="seek" role="slider" aria-label="تقدم الفيلم كاملًا"><div class="ticks" id="ticks"></div><i id="seekFill"></i></div>
+    <div class="row">
+      <button class="icon" id="cPlay" type="button" title="تشغيل/إيقاف">▶</button>
+      <button class="icon" id="cBack" type="button" title="رجوع 10 ثوانٍ">⟲10</button>
+      <button class="icon" id="cFwd" type="button" title="تقديم 10 ثوانٍ">10⟳</button>
+      <button class="icon" id="cReplay" type="button" title="إعادة المشهد">↺ المشهد</button>
+      <button class="icon" id="cPrev" type="button" title="المشهد السابق">⏮</button>
+      <button class="icon" id="cNext" type="button" title="المشهد التالي">⏭</button>
+      <span class="time"><span id="tCur">0:00</span> / <span id="tTot">0:00</span> <small>(متبقٍ <span id="tLeft">0:00</span>)</small></span>
+      <span class="spacer"></span>
+      <label class="skip"><input type="checkbox" id="skipMissing"> تخطي المشاهد غير المنتجة</label>
+      <button class="icon" id="cMusic" type="button" title="كتم الموسيقى">♪</button>
+      <button class="icon" id="cMute" type="button" title="كتم الصوت">🔊</button>
+      <input id="cVol" type="range" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت">
+      <button class="icon" id="cFull" type="button" title="ملء الشاشة">⛶</button>
+    </div>
+  </div>
+  <div id="subs" class="subs"></div>
+  <div class="dlg-note">الحوار في المشاهد دراميّ متخيَّل لتبسيط الأحداث، وليس نصًا تاريخيًا موثقًا.</div>
+</section>
+
+<!-- قائمة الفصول -->
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head"><strong>الفصول والمشاهد</strong><button class="btn small" id="drawerClose" type="button">إغلاق</button></div>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- شاشة الأسئلة -->
+<div id="qOverlay" class="overlay hidden">
+  <div class="paper qbox">
+    <div class="q-meta"><span id="qType"></span><span id="qNo"></span></div>
+    <h2 id="qText"></h2>
+    <div id="qChoices" class="choices"></div>
+    <div id="qFeedback" class="feedback hidden"></div>
+    <div class="btns"><button id="qNext" class="btn gold hidden" type="button"></button></div>
+  </div>
+</div>
+
+<!-- مراجعة -->
+<section id="review" class="screen">
+  <div class="paper review-wrap">
+    <div class="review-head"><h1>مراجعة الدرس والأسئلة</h1><button class="btn" id="rBack" type="button">رجوع</button></div>
+    <div id="reportBox"></div>
+    <h2>أسئلة الفيلم</h2>
+    <div id="reviewQs"></div>
+    <h2>ملخص الفصول</h2>
+    <div id="reviewCh"></div>
+  </div>
+</section>
+
+<!-- الختام -->
+<section id="end" class="screen">
+  <div class="end-bg"></div>
+  <div class="paper end-box">
+    <h1>أحسنت! لقد أكملت الفيلم</h1>
+    <div id="endName" class="end-name"></div>
+    <ul class="facts" id="endFacts"></ul>
+    <div id="endMedals" class="medals"></div>
+    <div class="btns">
+      <button id="endRestart" class="btn gold" type="button">إعادة مشاهدة الفيلم</button>
+      <button id="endReview" class="btn" type="button">مراجعة الأسئلة</button>
+    </div>
+    <div class="credit"><span>إنتاج وإخراج</span> عبدالرحمن محمد قطب فرجاني</div>
+  </div>
+</section>
+
+<audio id="music" loop preload="auto"></audio>
+
+<script src="data/scenes.js"></script>
+<script src="data/questions.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
